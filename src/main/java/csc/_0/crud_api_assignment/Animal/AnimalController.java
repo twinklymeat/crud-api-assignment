@@ -4,6 +4,8 @@ package csc._0.crud_api_assignment.Animal;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -13,15 +15,17 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-@RestController
+@Controller
 public class AnimalController {
     
     @Autowired
     private AnimalService animalService;
 
     @GetMapping("/animals")
-    public Object getAllAnimals() {
-        return animalService.getAllBirds();
+    public Object getAllBirds(Model model) {
+        model.addAttribute("animalList", animalService.getAllBirds());
+        model.addAttribute("title", "All Animals");
+        return "animal-list";
     }
 
     @GetMapping("/animals/{id}")
@@ -30,11 +34,16 @@ public class AnimalController {
     }
 
     @GetMapping("/animals/search")
-    public Object getAnimalsByName(@RequestParam String name) {
+    public Object getAnimalsByName(Model model, @RequestParam String name) {
         if (name != null) {
-            return animalService.getBirdsByName(name);
+            model.addAttribute("animalList", animalService.getBirdsByName(name));
+            model.addAttribute("title", "Animals by name: " + name);
+            return "animal-list";
+            // return animalService.getBirdsByName(name);
         } else {
-            return animalService.getAllBirds();
+            model.addAttribute("animalList", animalService.getAllBirds());
+            model.addAttribute("title", "All Animals");
+            return "animal-list";
         }
     }
 
