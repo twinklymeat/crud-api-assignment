@@ -44,35 +44,28 @@
 <body style="background-color: #0f0f0f;">
     <div class="titlebar">
         <div class="titlediv">
-            <a href="index.html">
+            <a href="/">
                 <button class="titlebutton">
                     Home
                 </button>
             </a>
         </div>
         <div class="titlediv"> 
-            <a href="details.html">
-                <button class="titlebutton">
-                    Details
-                </button>
-            </a>
-        </div>
-        <div class="titlediv"> 
-            <a href="about.html">
+            <a href="/about">
                 <button class="titlebutton">
                     About
                 </button>
             </a>
         </div>
         <div class="titlediv"> 
-            <a href="new-animal-form.html">
+            <a href="/apply">
                 <button class="titlebutton">
                     Apply
                 </button>
             </a>
         </div>
         <div class="centerdiv">
-            <form action="/animals/search/">
+            <form action="/animals/search">
                 <input type="text" name="name" id="searchInput" class="inputField" placeholder="Search...">
             </form>
         </div>

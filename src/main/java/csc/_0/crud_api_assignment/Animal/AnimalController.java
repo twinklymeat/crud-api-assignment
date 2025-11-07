@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 @Controller
 public class AnimalController {
@@ -29,8 +30,11 @@ public class AnimalController {
     }
 
     @GetMapping("/animals/{id}")
-    public Animal getAnimalById(@PathVariable long id) {
-        return animalService.getBirdsByID(id);
+    public String getAnimalById(@PathVariable long id, Model model) {
+        model.addAttribute("animal", animalService.getBirdsByID(id));
+        model.addAttribute("title", "Animal #" + id);
+        return "animal-details";
+        
     }
 
     @GetMapping("/animals/search")
@@ -47,6 +51,18 @@ public class AnimalController {
         }
     }
 
+    @GetMapping("/about")
+    public String getAbout(Model model) {
+        model.addAttribute("title", "About");
+        return "animal-about";
+    }
+
+    @GetMapping("/apply")
+    public String getApply(Model model) {
+        model.addAttribute("title", "Apply");
+        return "animal-apply";
+    }
+
     @GetMapping("/animals/color/{color}")
     public Object getAnimalsByColor(@PathVariable String color) {
         return animalService.getBirdsByColor(color);
@@ -58,25 +74,31 @@ public class AnimalController {
     }
 
     @PostMapping("/animals")
-    public Object addAnimal(@RequestBody Animal animal) {
-        return animalService.addAnimal(animal);
+    public Object addAnimal(Animal animal) {
+        Animal newAnimal = animalService.addAnimal(animal);
+        return "redirect:/animals/" + newAnimal.getAnimalID();
     }
 
     @PutMapping("/animals/{id}")
-    public Animal updateAnimal(@PathVariable long id, @RequestBody Animal animal) {
+    public Object updateAnimal(@PathVariable long id, @RequestBody Animal animal) {
         animalService.updateAnimal(id, animal);
-        return animalService.getBirdsByID(id);
+        return "redirect:/animals/" + id;
+        // return animalService.getBirdsByID(id);
     }
 
-    @DeleteMapping("/animals/{id}")
+    // @DeleteMapping("/animals/{id}")
+    @GetMapping("/animals/delete/{id}")
     public Object deleteAnimal(@PathVariable long id) {
         animalService.deleteBird(id);
-        return animalService.getAllBirds();
+        return "redirect:/animals";
     }
 
-    @PostMapping("/animals/writeJson")
-    public Object writeJson(@RequestBody Animal animal) {
-        return animalService.writeJson(animal);
+    @GetMapping("/animals/update/{id}")
+    public Object getUpdate(@PathVariable Long id, Model model) {
+        Animal animal = animalService.getBirdsByID(id);
+        model.addAttribute("animal", animal);
+        model.addAttribute("title", "Update Animal: " + id);
+        return "animal-update";
     }
 
 

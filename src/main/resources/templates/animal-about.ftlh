@@ -6,28 +6,21 @@
 <body>
     <div class="titlebar">
         <div class="titlediv">
-            <a href="index.html">
+            <a href="/">
                 <button class="titlebutton">
                     Home
                 </button>
             </a>
         </div>
         <div class="titlediv"> 
-            <a href="details.html">
-                <button class="titlebutton">
-                    Details
-                </button>
-            </a>
-        </div>
-        <div class="titlediv"> 
-            <a href="about.html">
+            <a href="/about">
                 <button class="titlebutton">
                     About
                 </button>
             </a>
         </div>
         <div class="titlediv"> 
-            <a href="new-animal-form.html">
+            <a href="/apply">
                 <button class="titlebutton">
                     Apply
                 </button>
@@ -36,10 +29,9 @@
     </div>
     <div class="spacer"></div>
     <div class="animaldiv">
-        <div style="float: left;">
-            <img src="images/catrizz.png">
-            <h1 style="width: 50%; float: left; margin-left: 20px; font-size: 60px;">
-                catrizz
+        <div >
+            <h1 style="width: 50%; margin-left: 20px; font-size: 60px;">
+                About :D
             </h1>
         </div>
         <div style="margin-left: 40px; width: 50%;">

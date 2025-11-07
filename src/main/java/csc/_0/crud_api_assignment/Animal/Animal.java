@@ -75,7 +75,7 @@ public class Animal {
         return wingspan;
     }
 
-    public void setWingSpan(double wingspan) {
+    public void setWingspan(double wingspan) {
         this.wingspan = wingspan;
     }
 
